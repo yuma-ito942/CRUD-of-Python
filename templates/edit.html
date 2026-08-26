@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Page</title>
+</head>
+
+<body>
+    <div class="modal">
+        <form method="POST">
+            <fieldset style="width: 230px;">
+                <legend>Edit Person</legend>
+                <label for="">Name:
+                    <input type="text" name="name" placeholder="Name" value="{{record.name}}" required>
+                </label>
+                <br /> <br />
+                <label for="">Email:
+                    <input type="text" name="email" placeholder="Email" value="{{record.email}}" required>
+                </label> <br /><br />
+                <a href="/">
+                    <button type="submit">Save</button>
+                </a>
+                <a href="/">
+                   Cancel
+                </a>
+            </fieldset>
+        </form>
+    </div>
+</body>
+
+</html>

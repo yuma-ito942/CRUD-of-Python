@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Dashboard</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        table,
+        tr,
+        td,
+        th {
+            border: 1px black solid;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="">
+        <a href="/add">
+            <button onclick="add()"> Add</button>
+        </a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>
+                        {{ record.id }}
+                    </td>
+                    <td style="width: 140px;">
+                        {{ record.name }}
+                    </td>
+                    <td style="width: 200px;">
+                        {{ record.email }}
+                    </td>
+                    <td style="width: 250px;">
+                        <a href="/edit/{{record.id}}">
+                            <button class="add" onclick="showModal()">
+                                Edit</button>
+                        </a>
+                        <button onclick="removeItem(`{{record.id}}`)">
+                            Remove</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div> 
+    <script>
+        function removeItem(id) {
+            if (!window.confirm("Really???"))
+                return
+            else {
+                fetch(`/remove/${id}`, {
+                    method: "DELETE"
+                })
+                    .then(res => console.log(res))
+                    .catch(err => {
+                        console.log("Error");
+                    })
+                location.reload()
+            }
+        }
+    </script>
+
+</body>
+
+</html>
